@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Tingkat Depresi Mahasiswa Gen Z</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#172447;--soft:#526087;--line:#d8dfee;--main:#3447a8;--on:#fff;--sun:#ffc857}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1630;--card:#18213f;--ink:#eef1fb;--soft:#aab4d6;--line:#2c385f;--main:#9dafff;--on:#0f1630}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:18px/1.65 "Source Sans 3",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h2{font-size:2rem;margin-bottom:14px}
+.wrap{width:min(1200px,92%);margin:auto}
+header{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0}
+nav strong{font-family:"Bricolage Grotesque",sans-serif}
+nav a{color:var(--soft);text-decoration:none;margin-right:18px;font-weight:600}
+nav a:hover{color:var(--main)}
+section{padding:72px 0}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.3rem,5.5vw,4rem);margin-bottom:18px}
+p{max-width:65ch;color:var(--soft)}
+.btn{display:inline-block;margin-top:26px;padding:12px 26px;border-radius:40px;background:var(--main);color:var(--on);text-decoration:none;font-weight:600}
+.sky{aspect-ratio:1;max-width:320px;width:100%;margin:auto;border-radius:50% 50% 16px 16px;background:linear-gradient(#3447a8,#8c9cf0);position:relative;overflow:hidden}
+.sky::before{content:"";position:absolute;width:38%;aspect-ratio:1;border-radius:50%;background:var(--sun);left:31%;bottom:22%}
+.sky::after{content:"";position:absolute;width:150%;height:45%;border-radius:50%;background:#172447;left:-25%;bottom:-15%}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:30px}
+.points div{border-top:3px solid var(--main);padding-top:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tabs button{font:600 1rem "Source Sans 3",sans-serif;padding:10px 20px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--main);border-color:var(--main);color:var(--on)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.frame{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+iframe{border:0;display:block;transform-origin:0 0}
+.open{display:inline-block;margin-top:12px;color:var(--main)}
+.help{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:12px;padding:28px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--soft);text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Navigasi utama">
+    <strong>Depresi Gen Z</strong>
+    <div><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#dashboard">Dashboard</a><a href="#bantuan">Bantuan</a></div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="beranda" class="hero">
+    <div>
+      <h1>Analisis Tingkat Depresi Mahasiswa</h1>
+      <p>Visualisasi data interaktif untuk membantu memahami kondisi kesehatan mental mahasiswa generasi Z.</p>
+      <a class="btn" href="#dashboard">Lihat dashboard</a>
+    </div>
+    <div class="sky" aria-hidden="true"></div>
+  </section>
+
+  <section id="tentang">
+    <h2>Tentang</h2>
+    <p>Web ini menyajikan hasil analisis tingkat depresi pada mahasiswa dalam empat dashboard Tableau. Tujuannya agar data lebih mudah dibaca, dibandingkan, dan didiskusikan.</p>
+    <div class="points">
+      <div><h3>Interaktif</h3><p>Arahkan kursor atau ketuk grafik untuk melihat rincian data.</p></div>
+      <div><h3>Empat sudut pandang</h3><p>Pindah antar dashboard lewat tombol tanpa meninggalkan halaman.</p></div>
+      <div><h3>Bukan alat diagnosis</h3><p>Data ini untuk edukasi. Diagnosis hanya dapat dilakukan oleh tenaga profesional.</p></div>
+    </div>
+  </section>
+
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <p>Pilih dashboard yang ingin ditampilkan.</p>
+    <div class="tabs" role="tablist"></div>
+    <div class="frame"><iframe id="viz" title="Dashboard Tableau" allowfullscreen></iframe></div>
+    <a class="open" id="open" target="_blank" rel="noopener">Buka di Tableau Public</a>
+  </section>
+
+  <section id="bantuan">
+    <div class="help">
+      <h2>Butuh teman bicara?</h2>
+      <p>Jika kamu merasa sedih berkepanjangan atau kewalahan, ceritakan kepada orang yang kamu percaya, konselor kampus, atau psikolog. Di Indonesia, kamu bisa menghubungi <strong>119 ext. 8</strong> atau membuka <a href="https://healing119.id" style="color:var(--main)">healing119.id</a>. Dalam keadaan darurat, segera ke IGD terdekat.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Analisis Tingkat Depresi Mahasiswa Gen Z, 2026</footer>
+
+<script>
+// Ganti "label" sesuai isi masing-masing dashboard.
+// h = tinggi di layar lebar, m = tinggi di HP
+const data = [
+  {label:"Analisis Depresi", path:"TingkatDepresiGenZ/DashboardAnalisisDepresiMahasiswa_", h:790, m:1277},
+  {label:"Dashboard 2", path:"TingkatDepresiGenZ1/Dashboard2", h:827, m:1377},
+  {label:"Dashboard 3", path:"TingkatDepresiGenZ2/Dashboard3", h:827, m:1227},
+  {label:"Dashboard 4", path:"TingkatDepresiGenZ3/Dashboard4", h:827, m:727}
+];
+const tabs = document.querySelector(".tabs");
+const viz = document.getElementById("viz");
+const frame = viz.parentElement;
+let aktif = 0;
+
+// Di layar lebar, dashboard 1366px diperkecil agar pas tanpa scroll ke samping.
+function ukur(){
+  const d = data[aktif], w = frame.clientWidth, hp = w <= 500;
+  const s = hp ? 1 : Math.min(1, w / 1366);
+  viz.style.width = hp ? "100%" : "1366px";
+  viz.style.height = (hp ? d.m : d.h) + "px";
+  viz.style.transform = "scale(" + s + ")";
+  viz.style.margin = !hp && w > 1366 ? "0 auto" : "0";
+  frame.style.height = (hp ? d.m : d.h) * s + 2 + "px";
+}
+function pilih(i){
+  aktif = i;
+  [...tabs.children].forEach((b, n) => b.setAttribute("aria-selected", n === i));
+  ukur();
+  const url = "https://public.tableau.com/views/" + data[i].path;
+  viz.src = url + "?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes&:language=en-US";
+  viz.title = data[i].label;
+  document.getElementById("open").href = url;
+}
+data.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.role = "tab";
+  b.textContent = d.label;
+  b.onclick = () => pilih(i);
+  tabs.appendChild(b);
+});
+addEventListener("resize", ukur);
+pilih(0);
+</script>
+</body>
+</html>
